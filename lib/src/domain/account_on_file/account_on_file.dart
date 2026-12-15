@@ -57,23 +57,26 @@ class AccountOnFile {
         .toList();
   }
 
-  /// Returns attributes the consumer may edit.
+  /// Returns attributes the consumer may edit, including attributes without a value.
   List<AccountOnFileAttribute> getWritableAttributes() {
-    return _attributes
-        .where((a) => a.status != AccountOnFileAttributeStatus.readOnly)
-        .toList();
+    return _attributes.where((a) => !_isReadOnly(a)).toList();
   }
 
-  /// Returns read-only attributes.
+  /// Returns read-only attributes that have a value.
   List<AccountOnFileAttribute> getReadOnlyAttributes() {
-    return _attributes
-        .where((a) => a.status == AccountOnFileAttributeStatus.readOnly)
-        .toList();
+    return _attributes.where(_isReadOnly).toList();
   }
 
   /// Returns whether the field with [fieldId] can be edited.
+  /// A field stored without a value can always be edited.
   bool isWritable(String fieldId) {
-    return getAttribute(fieldId)?.status != AccountOnFileAttributeStatus.readOnly;
+    final attribute = getAttribute(fieldId);
+
+    return attribute == null || !_isReadOnly(attribute);
+  }
+
+  bool _isReadOnly(AccountOnFileAttribute attribute) {
+    return attribute.status == AccountOnFileAttributeStatus.readOnly && attribute.value.isNotEmpty;
   }
 }
 

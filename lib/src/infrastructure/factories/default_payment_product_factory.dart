@@ -63,7 +63,7 @@ class DefaultPaymentProductFactory implements PaymentProductFactory {
       minAmount: dto.minAmount,
       paymentProduct302SpecificData: _parse302SpecificData(dto.paymentProduct302SpecificData),
       paymentProduct320SpecificData: _parse320SpecificData(dto.paymentProduct320SpecificData),
-      accountsOnFile: dto.accountsOnFile.map(createAccountOnFile).toList(),
+      accountsOnFile: _createAccountsOnFile(dto.accountsOnFile, dto.id),
       fields: fields,
     );
   }
@@ -83,8 +83,12 @@ class DefaultPaymentProductFactory implements PaymentProductFactory {
       minAmount: dto.minAmount,
       paymentProduct302SpecificData: _parse302SpecificData(dto.paymentProduct302SpecificData),
       paymentProduct320SpecificData: _parse320SpecificData(dto.paymentProduct320SpecificData),
-      accountsOnFile: dto.accountsOnFile.map(createAccountOnFile).toList(),
+      accountsOnFile: _createAccountsOnFile(dto.accountsOnFile, dto.id),
     );
+  }
+
+  List<AccountOnFile> _createAccountsOnFile(List<AccountOnFileDto> dtos, int? productId) {
+    return dtos.where((a) => a.paymentProductId == productId).map(createAccountOnFile).toList();
   }
 
   AccountOnFile createAccountOnFile(AccountOnFileDto dto) {
@@ -136,7 +140,7 @@ class DefaultPaymentProductFactory implements PaymentProductFactory {
   AccountOnFileAttribute _createAccountOnFileAttribute(AccountOnFileAttributeDto dto) {
     return AccountOnFileAttribute(
       key: dto.key,
-      value: dto.value,
+      value: dto.value ?? '',
       status: _parseAttributeStatus(dto.status),
     );
   }
@@ -164,16 +168,14 @@ class DefaultPaymentProductFactory implements PaymentProductFactory {
     }
   }
 
-  AccountOnFileAttributeStatus? _parseAttributeStatus(String? status) {
+  AccountOnFileAttributeStatus _parseAttributeStatus(String? status) {
     switch (status) {
       case 'READ_ONLY':
         return AccountOnFileAttributeStatus.readOnly;
-      case 'CAN_WRITE':
-        return AccountOnFileAttributeStatus.canWrite;
       case 'MUST_WRITE':
         return AccountOnFileAttributeStatus.mustWrite;
       default:
-        return null;
+        return AccountOnFileAttributeStatus.canWrite;
     }
   }
 

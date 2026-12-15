@@ -18,9 +18,9 @@ class AccountOnFileAttribute {
 
   AccountOnFileAttribute({this.key = '', this.value = '', this.status});
 
-  /// Returns whether an [AccountOnFileAttribute] can be edited based on its [AccountOnFileAttributeStatus].
+  /// Returns whether an [AccountOnFileAttribute] can be edited based on its [AccountOnFileAttributeStatus] and value.
   bool isEditingAllowed() {
-    return status?.isEditingAllowed ?? false;
+    return (status?.isEditingAllowed ?? true) || value.isEmpty;
   }
 }
 

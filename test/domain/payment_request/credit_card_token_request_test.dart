@@ -13,6 +13,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:online_payments_sdk/online_payments_sdk.dart';
 
+import '../../helpers/expiry_date.dart';
+
 void main() {
   group('CreditCardTokenRequest', () {
     late CreditCardTokenRequest tokenRequest;
@@ -32,31 +34,33 @@ void main() {
     });
 
     test('returns all set values', () {
+      final expiryDate = futureExpiryDate('MM/yyyy');
       tokenRequest.setCardNumber('4567350000427977');
       tokenRequest.setCardholderName('John Doe');
-      tokenRequest.setExpiryDate('12/2030');
+      tokenRequest.setExpiryDate(expiryDate);
       tokenRequest.setSecurityCode('123');
       tokenRequest.setPaymentProductId(1);
 
       expect(tokenRequest.getValues(), {
         'cardNumber': '4567350000427977',
         'cardholderName': 'John Doe',
-        'expiryDate': '12/2030',
+        'expiryDate': expiryDate,
         'cvv': '123',
         'paymentProductId': 1,
       });
     });
 
     test('sets and gets individual fields', () {
+      final expiryDate = futureExpiryDate('MM/yyyy');
       tokenRequest.setCardNumber('4567350000427977');
       tokenRequest.setCardholderName('Test cardholder name');
-      tokenRequest.setExpiryDate('12/2030');
+      tokenRequest.setExpiryDate(expiryDate);
       tokenRequest.setPaymentProductId(1);
       tokenRequest.setSecurityCode('123');
 
       expect(tokenRequest.getCardNumber(), '4567350000427977');
       expect(tokenRequest.getCardholderName(), 'Test cardholder name');
-      expect(tokenRequest.getExpiryDate(), '12/2030');
+      expect(tokenRequest.getExpiryDate(), expiryDate);
       expect(tokenRequest.getPaymentProductId(), 1);
       expect(tokenRequest.getSecurityCode(), '123');
     });

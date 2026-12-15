@@ -11,14 +11,14 @@
  */
 class AccountOnFileAttributeDto {
   final String key;
-  final String value;
+  final String? value;
   final String? status;
 
-  AccountOnFileAttributeDto({required this.key, required this.value, this.status});
+  AccountOnFileAttributeDto({required this.key, this.value, this.status});
 
   factory AccountOnFileAttributeDto.fromJson(Map<String, dynamic> json) => AccountOnFileAttributeDto(
         key: json['key'] as String,
-        value: json['value'] as String,
+        value: json['value'] as String?,
         status: json['status'] as String?,
       );
 }

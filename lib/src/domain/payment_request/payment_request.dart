@@ -78,6 +78,7 @@ class PaymentRequest {
   /// Validates all fields based on their value and their validation rules.
   /// If a field is prefilled from the [AccountOnFile] as read-only, it is skipped.
   /// If a field is prefilled but has been altered by the user, it will be validated.
+  /// If a field is stored in the [AccountOnFile] without a value, it will be validated.
   ValidationResult validate() {
     final errors = <ValidationErrorMessage>[];
 
@@ -87,7 +88,9 @@ class PaymentRequest {
       final fieldsToValidate = paymentProduct.fields.where((field) {
         final userValue = getValue(field.id);
 
-        if (_accountOnFile!.getAttribute(field.id) == null) {
+        final attribute = _accountOnFile!.getAttribute(field.id);
+
+        if (attribute == null || attribute.value.isEmpty) {
           return true;
         }
 

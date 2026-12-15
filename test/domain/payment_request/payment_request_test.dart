@@ -13,6 +13,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:online_payments_sdk/online_payments_sdk.dart';
 
+import '../../helpers/expiry_date.dart';
 import '../../helpers/test_utils.dart';
 
 void main() {
@@ -37,12 +38,17 @@ void main() {
     });
 
     test('returns all stored values in raw form', () {
-      paymentRequest.getField('expiryDate').setValue('12/35');
+      final expiryDate = futureExpiryDate('MM/yy');
+      paymentRequest.getField('expiryDate').setValue(expiryDate);
       paymentRequest.getField('cvv').setValue('123');
       paymentRequest.getField('cardNumber').setValue('1234567890123456789');
 
-      expect(paymentRequest.getValues(), {'expiryDate': '1235', 'cvv': '123', 'cardNumber': '1234567890123456789'});
-      expect(paymentRequest.getValue('expiryDate'), '1235');
+      expect(paymentRequest.getValues(), {
+        'expiryDate': expiryDate.replaceAll('/', ''),
+        'cvv': '123',
+        'cardNumber': '1234567890123456789',
+      });
+      expect(paymentRequest.getValue('expiryDate'), expiryDate.replaceAll('/', ''));
       expect(paymentRequest.getValue('cvv'), '123');
       expect(paymentRequest.getValue('cardNumber'), '1234567890123456789');
     });
@@ -98,7 +104,7 @@ void main() {
 
     test('is valid when all required fields are set correctly', () {
       paymentRequest.setValue('cardNumber', '4242424242424242');
-      paymentRequest.setValue('expiryDate', '12/26');
+      paymentRequest.setValue('expiryDate', futureExpiryDate('MM/yy'));
       paymentRequest.setValue('cvv', '123');
 
       final validationResult = paymentRequest.validate();
@@ -157,7 +163,7 @@ void main() {
         cardholderNameStatus: AccountOnFileAttributeStatus.canWrite,
       );
       paymentRequest.setValue('cvv', '123');
-      paymentRequest.setValue('expiryDate', '11/26');
+      paymentRequest.setValue('expiryDate', futureExpiryDate('MM/yy'));
 
       final validationResult = paymentRequest.validate();
 
@@ -173,7 +179,7 @@ void main() {
         cardholderNameStatus: AccountOnFileAttributeStatus.canWrite,
       );
       paymentRequest.setValue('cvv', '123');
-      paymentRequest.setValue('expiryDate', '11/26');
+      paymentRequest.setValue('expiryDate', futureExpiryDate('MM/yy'));
       paymentRequest.setValue('cardholderName', 'x');
 
       final validationResult = paymentRequest.validate();

@@ -15,7 +15,7 @@ import 'dart:io' show Platform;
 import 'interfaces/device_information_provider.dart';
 import 'models/metadata.dart';
 
-const _sdkVersion = '3.0.0';
+const _sdkVersion = '3.1.1';
 const _sdkIdentifier = 'FlutterClientSDK/v$_sdkVersion';
 const _sdkCreator = 'Online Payments';
 

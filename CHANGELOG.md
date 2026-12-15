@@ -1,3 +1,17 @@
+# 3.1.1
+
+## Changed
+
+- Updated `AccountOnFile` handling to support accounts on file with attributes that have no value, such as tokens
+  without a cardholder name. Loading payment products no longer fails for such accounts on file, and such an
+  attribute is treated as if it was not stored: `AccountOnFile.isWritable()` returns `true` for it and
+  `PaymentRequest.validate()` checks it.
+- Updated `AccountOnFile` attributes with a missing or unknown status to be treated as `CAN_WRITE`, consistent with
+  the other client SDKs.
+- Updated the accounts on file of a payment product to only contain accounts on file of that payment product, and
+  `BasicPaymentProducts.accountsOnFile` to contain each account on file only once, consistent with the other client
+  SDKs.
+
 # 3.1.0
 
 ## Added

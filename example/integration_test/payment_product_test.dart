@@ -213,6 +213,7 @@ void main() {
     });
 
     test('getPaymentProduct_MapsAccountsOnFile', () async {
+      final expiryDate = TestHelpers.futureExpiryDate('MMyy');
       final client = StubHttpClient((request) async {
         return jsonResponse(
           200,
@@ -229,7 +230,7 @@ void main() {
                   },
                   {
                     'key': 'expiryDate',
-                    'value': '1228',
+                    'value': expiryDate,
                     'status': 'READ_ONLY',
                   },
                   {
@@ -265,7 +266,7 @@ void main() {
       expect(accountOnFile.id, equals('12345'));
       expect(accountOnFile.paymentProductId, equals(1));
       expect(accountOnFile.getValue('alias'), equals('433026******1112'));
-      expect(accountOnFile.getValue('expiryDate'), equals('1228'));
+      expect(accountOnFile.getValue('expiryDate'), equals(expiryDate));
       expect(accountOnFile.getValue('cvv'), equals(''));
       expect(accountOnFile.getAttribute('alias')?.status, equals(AccountOnFileAttributeStatus.readOnly));
       expect(accountOnFile.getAttribute('expiryDate')?.status, equals(AccountOnFileAttributeStatus.readOnly));

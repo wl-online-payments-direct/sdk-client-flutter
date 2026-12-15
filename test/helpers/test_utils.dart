@@ -19,6 +19,8 @@ import 'package:online_payments_sdk/src/infrastructure/api_models/payment_produc
 import 'package:online_payments_sdk/src/infrastructure/api_models/payment_product/payment_product_dto.dart';
 import 'package:online_payments_sdk/src/infrastructure/factories/default_payment_product_factory.dart';
 
+import 'expiry_date.dart';
+
 Map<String, dynamic> loadFixture(String name) {
   final file = File('test/mock_responses/$name');
   return jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
@@ -78,7 +80,7 @@ AccountOnFile createTestAccountOnFile({
   AccountOnFileAttributeStatus? cardholderNameStatus,
   String cardholderName = 'Wile E. Coyote',
   AccountOnFileAttributeStatus? expiryDateStatus,
-  String expiryDate = '1226',
+  String? expiryDate,
 }) {
   final attributes = <Map<String, dynamic>>[
     {'key': 'alias', 'value': alias, 'status': 'READ_ONLY'},
@@ -98,7 +100,11 @@ AccountOnFile createTestAccountOnFile({
   }
 
   if (expiryDateStatus != null) {
-    attributes.add({'key': 'expiryDate', 'value': expiryDate, 'status': _statusToDtoValue(expiryDateStatus)});
+    attributes.add({
+      'key': 'expiryDate',
+      'value': expiryDate ?? futureExpiryDate('MMyy'),
+      'status': _statusToDtoValue(expiryDateStatus),
+    });
   }
 
   return DefaultPaymentProductFactory().createAccountOnFile(

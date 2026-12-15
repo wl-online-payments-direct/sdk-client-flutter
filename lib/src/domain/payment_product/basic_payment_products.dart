@@ -48,8 +48,9 @@ class BasicPaymentProducts {
 
   List<AccountOnFile> _getAccountsOnFile() {
     if (_accountsOnFile.isEmpty) {
+      final ids = <String>{};
       for (final BasicPaymentProduct product in products) {
-        _accountsOnFile.addAll(product.accountsOnFile);
+        _accountsOnFile.addAll(product.accountsOnFile.where((a) => ids.add(a.id)));
       }
     }
 

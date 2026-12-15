@@ -16,6 +16,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:online_payments_sdk/src/domain/public_key/public_key_response.dart';
 import 'package:online_payments_sdk/src/infrastructure/encryption/jose_encryptor.dart';
 
+import '../../helpers/expiry_date.dart';
+
 const _testKeyId = '2c3363b2-ce03-4079-90db-c8bf381ac49c';
 const _testPublicKey =
     'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxMXRHSr5bSPvfiHQ8P1o'
@@ -61,7 +63,7 @@ void main() {
         'accountOnFileId': '1234',
         'paymentValues': [
           {'key': 'cardNumber', 'value': '4567350000427977'},
-          {'key': 'expiryDate', 'value': '1230'},
+          {'key': 'expiryDate', 'value': futureExpiryDate('MMyy')},
           {'key': 'cvv', 'value': '123'},
         ],
       };

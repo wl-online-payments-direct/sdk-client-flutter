@@ -63,7 +63,7 @@ void main() {
       request.setPaymentProductId(1);
       request.setCardNumber('4567350000427977');
       request.setCardholderName('Test User');
-      request.setExpiryDate('1236');
+      request.setExpiryDate(TestHelpers.futureExpiryDate('MMyy'));
       request.setSecurityCode('123');
 
       final result = await sdk.encryptTokenRequest(request);
@@ -78,7 +78,7 @@ void main() {
       request.setPaymentProductId(1);
       request.setCardNumber('4567350000427977');
       request.setCardholderName('Test User');
-      request.setExpiryDate('1236');
+      request.setExpiryDate(TestHelpers.futureExpiryDate('MMyy'));
       request.setSecurityCode('123');
 
       final result = await sdk.encryptTokenRequest(request);
@@ -88,18 +88,19 @@ void main() {
     });
 
     test('encryptTokenRequest_GetValues_WithAllFieldsSet_ReturnsCorrectFieldsMap', () async {
+      final expiryDate = TestHelpers.futureExpiryDate('MMyy');
       final request = CreditCardTokenRequest();
       request.setPaymentProductId(1);
       request.setCardNumber('4567350000427977');
       request.setCardholderName('Test User');
-      request.setExpiryDate('1236');
+      request.setExpiryDate(expiryDate);
       request.setSecurityCode('123');
 
       final values = request.getValues();
 
       expect(values['cardNumber'], equals('4567350000427977'));
       expect(values['cardholderName'], equals('Test User'));
-      expect(values['expiryDate'], equals('1236'));
+      expect(values['expiryDate'], equals(expiryDate));
       expect(values['cvv'], equals('123'));
       expect(values['paymentProductId'], equals(1));
     });
@@ -147,7 +148,7 @@ void main() {
       request.setPaymentProductId(1);
       request.setCardNumber('4567350000427977');
       request.setCardholderName('Test User');
-      request.setExpiryDate('1236');
+      request.setExpiryDate(TestHelpers.futureExpiryDate('MMyy'));
       request.setSecurityCode('123');
 
       final encryptedTokenRequest = await sdk.encryptTokenRequest(request);

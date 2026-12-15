@@ -23,6 +23,7 @@ import 'package:online_payments_sdk/src/infrastructure/models/metadata.dart';
 import 'package:online_payments_sdk/src/infrastructure/utils/cache_manager.dart';
 import 'package:online_payments_sdk/src/services/default_encryption_service.dart';
 
+import '../helpers/expiry_date.dart';
 import '../helpers/test_api_client.dart';
 import '../helpers/test_utils.dart';
 
@@ -107,7 +108,7 @@ void main() {
     test('returns an EncryptedRequest for a valid payment request', () async {
       final request = PaymentRequest(paymentProduct: createTestPaymentProduct(cardholderNameRequired: false));
       request.setValue('cardNumber', '4242424242424242');
-      request.setValue('expiryDate', '12/26');
+      request.setValue('expiryDate', futureExpiryDate('MM/yy'));
       request.setValue('cvv', '123');
 
       final encryptedRequest = await service.encryptPaymentRequest(request);
@@ -150,7 +151,7 @@ void main() {
     test('encryptPaymentRequest_WhenEncryptionSucceeds_ReturnsEncodedClientMetaInfo', () async {
       final request = PaymentRequest(paymentProduct: createTestPaymentProduct(cardholderNameRequired: false));
       request.setValue('cardNumber', '4242424242424242');
-      request.setValue('expiryDate', '12/26');
+      request.setValue('expiryDate', futureExpiryDate('MM/yy'));
       request.setValue('cvv', '123');
 
       final result = await service.encryptPaymentRequest(request);
@@ -169,7 +170,7 @@ void main() {
       );
       final request = PaymentRequest(paymentProduct: createTestPaymentProduct(cardholderNameRequired: false));
       request.setValue('cardNumber', '4242424242424242');
-      request.setValue('expiryDate', '12/26');
+      request.setValue('expiryDate', futureExpiryDate('MM/yy'));
       request.setValue('cvv', '123');
 
       await serviceWithSpy.encryptPaymentRequest(request);

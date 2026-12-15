@@ -231,11 +231,16 @@ class TestHelpers {
     );
   }
 
-  static String _getExpiryDateForMask(
-      PaymentProduct paymentProduct, {
-        String shortDate = '1228',
-        String longDate = '122028',
-      }) {
+  /// Returns the current month five years from now in the given [format], e.g. `MMyy` or `MMyyyy`.
+  static String futureExpiryDate(String format) {
+    final now = DateTime.now();
+    final month = now.month.toString().padLeft(2, '0');
+    final year = (now.year + 5).toString();
+
+    return format.replaceFirst('MM', month).replaceFirst('yyyy', year).replaceFirst('yy', year.substring(2));
+  }
+
+  static String _getExpiryDateForMask(PaymentProduct paymentProduct) {
     final expiryDateField = paymentProduct.fields.firstWhere(
           (field) => field.id == 'expiryDate',
       orElse: () => throw Exception('No expiryDate field found'),
@@ -244,7 +249,7 @@ class TestHelpers {
     final mask = expiryDateField.displayHints?.mask ?? '{{99}}/{{99}}';
     final nineCount = mask.split('').where((char) => char == '9').length;
 
-    return nineCount == 4 ? shortDate : longDate;
+    return nineCount == 4 ? futureExpiryDate('MMyy') : futureExpiryDate('MMyyyy');
   }
 }
 

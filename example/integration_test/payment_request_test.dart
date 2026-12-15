@@ -91,7 +91,7 @@ void main() {
       // Set all except cardNumber
       request.setValue('cardholderName', 'Test User');
       request.setValue('cvv', '123');
-      request.setValue('expiryDate', '1228');
+      request.setValue('expiryDate', TestHelpers.futureExpiryDate('MMyy'));
 
       await expectLater(
             () => countingSdk.encryptPaymentRequest(request),

@@ -90,7 +90,7 @@ read it before writing code that uses the SDK.
   project. Find the `rootUri` of `online_payments_sdk` in `.dart_tool/package_config.json`; the skill
   is `skills/online_payments_sdk/SKILL.md` in that folder.
 - Online, for this SDK version:
-  https://raw.githubusercontent.com/wl-online-payments-direct/sdk-client-flutter/v3.1.0/skills/online_payments_sdk/SKILL.md
+  https://raw.githubusercontent.com/wl-online-payments-direct/sdk-client-flutter/v3.1.1/skills/online_payments_sdk/SKILL.md
 
 To load it in every session, add this line to your project's `AGENTS.md` or `CLAUDE.md`:
 
